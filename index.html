@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Farmer–Buyer Contract Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-wrapper">
+    
+    <header class="top-nav">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">AgriContracts</span>
+        </div>
+        <div class="nav-actions">
+            <button id="scrollToFormBtn" class="btn-primary ghost">+ New Contract</button>
+        </div>
+    </header>
+
+    
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Transparent Contracts<br>between <span>Farmers</span> & <span>Buyers</span></h1>
+            <p>Create assured purchase agreements with clear terms, timelines, and payment conditions –
+                all stored securely in one place.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value" id="statContracts">0</span>
+                    <span class="stat-label">Contracts Created</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">API-free & Offline</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">2</span>
+                    <span class="stat-label">Stakeholders</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="glass-card">
+                <h2>Create Contract</h2>
+                <p class="small-muted">Fill basic details of farmer, buyer, and crop agreement.</p>
+
+                <form id="contractForm" class="grid-form">
+                    <h3 class="section-title">Farmer Details</h3>
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Farmer Name *</label>
+                            <input type="text" name="farmerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Aadhar (Last 4)</label>
+                            <input type="text" name="farmerAadhar" maxlength="4">
+                        </div>
+                    </div>
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" name="farmerPhone">
+                        </div>
+                        <div class="form-group">
+                            <label>Land Area (in acres)</label>
+                            <input type="number" name="landArea" step="0.01">
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Crop Details</h3>
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Crop Name *</label>
+                            <input type="text" name="cropName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Crop Variety</label>
+                            <input type="text" name="cropVariety">
+                        </div>
+                    </div>
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Base Price per Quintal (₹) *</label>
+                            <input type="number" name="basePrice" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity (in quintals) *</label>
+                            <input type="number" name="quantity" required>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Buyer Details</h3>
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Buyer Name *</label>
+                            <input type="text" name="buyerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>GST Number</label>
+                            <input type="text" name="buyerGST">
+                        </div>
+                    </div>
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Buyer Phone</label>
+                            <input type="text" name="buyerPhone">
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Location</label>
+                            <input type="text" name="deliveryLocation">
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Terms & Timeline</h3>
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" name="startDate">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" name="endDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Terms</label>
+                        <textarea name="paymentTerms" placeholder="e.g. 30% advance after sowing, 70% within 7 days of delivery"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Quality Standards</label>
+                        <textarea name="qualityStandards" placeholder="e.g. Moisture below 13%, no pest damage, grading as per FCI norms"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Create Contract</button>
+                        <span id="formMessage" class="form-message"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="contracts-section">
+        <div class="section-header">
+            <h2>All Contracts</h2>
+            <p class="small-muted">Track the status of every agreement between farmers and buyers.</p>
+        </div>
+        <div id="contractsContainer" class="contracts-grid">
+            
+        </div>
+    </section>
+
+    <footer class="footer">
+        Built for Hackathons • Farmer–Buyer Contract Management • Offline JSON Storage • Node + Express + Vanilla JS
+    </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
